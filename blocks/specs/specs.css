@@ -1,0 +1,43 @@
+.specs table {
+  width: 100%;
+  overflow: hidden;
+  border-spacing: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background-color: var(--background-color);
+  box-shadow: var(--shadow);
+}
+
+.specs th,
+.specs td {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+}
+
+.specs th {
+  width: 40%;
+  color: var(--dark-color);
+  font-weight: 400;
+}
+
+.specs td {
+  font-weight: 700;
+}
+
+.specs tr {
+  transition: background-color 0.2s ease;
+}
+
+.specs tr:nth-child(even) {
+  background-color: var(--surface-color);
+}
+
+.specs tr:last-child th,
+.specs tr:last-child td {
+  border-bottom: 0;
+}
+
+.specs tbody tr:hover {
+  background-color: #fff6d8;
+}

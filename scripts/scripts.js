@@ -195,7 +195,9 @@ async function loadLazy(doc) {
 
   loadFooter(doc.querySelector('body > footer'));
 
-  loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
+  loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`)
+    .then(() => import('./animations.js'))
+    .then(({ default: animate }) => animate(main));
   loadFonts();
 }
 

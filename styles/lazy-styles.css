@@ -1,1 +1,58 @@
 /* add global styles that can be loaded post LCP here */
+
+/* header shadow once the page has scrolled */
+header .nav-wrapper {
+  transition: box-shadow 0.3s ease;
+}
+
+body.is-scrolled header .nav-wrapper {
+  box-shadow: 0 12px 32px rgb(0 0 0 / 38%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* fade and rise as content scrolls into view (classes set by scripts/animations.js) */
+  main .reveal {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+
+  main .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.7s ease var(--reveal-delay), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay);
+  }
+
+  /* light sweep across the yellow buttons */
+  main a.button.primary {
+    position: relative;
+  }
+
+  main a.button.primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 65%) 50%, transparent 65%);
+    transform: translateX(-120%);
+    transition: transform 0.6s ease;
+  }
+
+  main a.button.primary:hover::after {
+    transform: translateX(120%);
+  }
+
+  /* slow colour drift behind the test-drive banner */
+  main > .section.cta {
+    background-size: 220% 220%;
+    animation: cta-drift 12s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes cta-drift {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 100% 50%;
+  }
+}

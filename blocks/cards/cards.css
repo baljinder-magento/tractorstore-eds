@@ -1,27 +1,136 @@
+/* product cards: picture on top, the whole card links to the tractor */
 .cards > ul {
-  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
-  gap: 24px;
+  list-style: none;
 }
 
 .cards > ul > li {
-  border: 1px solid #dadada;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
   background-color: var(--background-color);
+  box-shadow: var(--shadow);
+  color: var(--text-color);
+  text-align: left;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.cards .cards-card-body {
-  margin: 16px;
+.cards > ul > li:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lift);
+}
+
+.cards > ul > li:focus-within {
+  outline: 3px solid var(--accent-color);
 }
 
 .cards .cards-card-image {
+  overflow: hidden;
   line-height: 0;
 }
 
 .cards > ul > li img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.cards > ul > li:hover img {
+  transform: scale(1.04);
+}
+
+.cards .cards-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px 24px 24px;
+}
+
+.cards .cards-card-body h3 {
+  margin: 12px 0 0;
+}
+
+.cards .cards-card-body p {
+  margin: 8px 0 0;
+}
+
+.cards .cards-card-body p:first-child em {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background-color: var(--light-color);
+  color: var(--dark-color);
+  font-size: var(--body-font-size-xs);
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cards .cards-card-body p > strong {
+  font-family: var(--heading-font-family);
+  font-size: 28px;
+}
+
+.cards .cards-card-body p:last-child:has(a) {
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.cards .cards-card-body p:last-child a {
+  display: block;
+  padding: 12px;
+  border-radius: 8px;
+  background-color: var(--ink-color);
+  color: white;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.cards .cards-card-body p:last-child a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.cards > ul > li:hover .cards-card-body p:last-child a {
+  background-color: var(--accent-color);
+  color: var(--ink-color);
+}
+
+/* "features" variant: numbered text tiles without pictures */
+.cards.features > ul {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  counter-reset: feature;
+}
+
+.cards.features > ul > li {
+  counter-increment: feature;
+  box-shadow: none;
+}
+
+.cards.features > ul > li:hover {
+  transform: none;
+}
+
+.cards.features > ul > li::before {
+  content: counter(feature, decimal-leading-zero);
+  padding: 24px 24px 0;
+  color: var(--accent-text-color);
+  font-family: var(--heading-font-family);
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.cards.features .cards-card-body {
+  padding-top: 4px;
 }

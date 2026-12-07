@@ -31,3 +31,49 @@
     order: unset;
   }
 }
+
+/* "product" variant: large picture beside price and actions */
+.columns.product > div {
+  gap: 28px;
+}
+
+.columns.product > div > .columns-img-col img {
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.columns.product h1 {
+  margin: 4px 0 12px;
+}
+
+.columns.product p:first-child:has(+ h1) {
+  margin: 0;
+  color: var(--accent-text-color);
+  font-size: var(--body-font-size-xs);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.columns.product h3 {
+  margin: 0;
+  color: var(--dark-color);
+  font-size: var(--heading-font-size-m);
+}
+
+.columns.product h3 + p strong {
+  display: block;
+  font-family: var(--heading-font-family);
+  font-size: 40px;
+  line-height: 1.2;
+}
+
+@media (width >= 900px) {
+  .columns.product > div {
+    gap: 56px;
+  }
+
+  .columns.product > div > .columns-img-col {
+    flex: 1.35;
+  }
+}
